@@ -1,1 +1,24 @@
-
+name: Build Windows
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'IsaIA-Windows.zip'
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Decompresser
+        shell: pwsh
+        run: Expand-Archive IsaIA-Windows.zip -DestinationPath .
+      - name: Construire
+        shell: bash
+        run: bash IsaIA-Windows/ci.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IsaIA-Windows-Setup
+          path: IsaIA-Windows/dist/*.exe
